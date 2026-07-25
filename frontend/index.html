@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Page Pulse — Website Audit Tool</title>
+<meta name="description" content="Audit any URL in seconds: status, response time, SEO signals and more." />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="scan-line" aria-hidden="true"></div>
+
+<main class="console">
+
+  <header class="hero">
+    <div class="hero-mark" aria-hidden="true">
+      <svg class="pulse-hero" viewBox="0 0 600 120" preserveAspectRatio="none">
+        <polyline id="pulseIdle" points="0,60 120,60 145,60 160,20 175,100 190,40 205,60 600,60" />
+      </svg>
+    </div>
+    <p class="eyebrow">Diagnostic console</p>
+    <h1>Page Pulse</h1>
+    <p class="tagline">Point it at a URL. Get a vitals readout: status, speed, and on-page signals — in one request.</p>
+  </header>
+
+  <section class="scan-bar" aria-label="Analyze a URL">
+    <form id="analyzeForm" autocomplete="off">
+      <label for="urlInput" class="sr-only">URL to analyze</label>
+      <div class="input-shell">
+        <span class="prompt" aria-hidden="true">audit&gt;</span>
+        <input
+          id="urlInput"
+          type="text"
+          inputmode="url"
+          placeholder="https://example.com"
+          required
+        />
+      </div>
+      <button type="submit" id="analyzeBtn">
+        <span class="btn-label">Analyze</span>
+        <span class="btn-spinner" aria-hidden="true"></span>
+      </button>
+    </form>
+    <p id="formError" class="form-error" role="alert" hidden></p>
+  </section>
+
+  <section id="resultsSection" class="results" hidden aria-live="polite">
+
+    <div class="results-head">
+      <div class="results-head-left">
+        <span id="statusBadge" class="status-badge">— </span>
+        <span id="resultUrl" class="result-url"></span>
+      </div>
+      <div class="results-head-actions">
+        <button id="copyJsonBtn" type="button" class="ghost-btn">Copy JSON</button>
+        <button id="resetBtn" type="button" class="ghost-btn">Analyze another URL</button>
+      </div>
+    </div>
+
+    <div class="pulse-strip" aria-hidden="true">
+      <svg id="pulseResult" class="pulse-hero" viewBox="0 0 600 80" preserveAspectRatio="none">
+        <polyline points="0,40 600,40" />
+      </svg>
+    </div>
+
+    <div class="card-grid">
+      <article class="card">
+        <p class="card-label">HTTP status</p>
+        <p class="card-value" id="valStatus">—</p>
+      </article>
+      <article class="card">
+        <p class="card-label">Response time</p>
+        <p class="card-value" id="valResponseTime">—</p>
+      </article>
+      <article class="card card-wide">
+        <p class="card-label">Title</p>
+        <p class="card-value card-value-text" id="valTitle">—</p>
+      </article>
+      <article class="card card-wide">
+        <p class="card-label">Meta description</p>
+        <p class="card-value card-value-text" id="valMeta">—</p>
+      </article>
+      <article class="card">
+        <p class="card-label">H1 count</p>
+        <p class="card-value" id="valH1">—</p>
+      </article>
+      <article class="card">
+        <p class="card-label">Images missing ALT</p>
+        <p class="card-value" id="valAlt">—</p>
+      </article>
+      <article class="card">
+        <p class="card-label">Word count</p>
+        <p class="card-value" id="valWords">—</p>
+      </article>
+      <article class="card">
+        <p class="card-label">Analyzed at</p>
+        <p class="card-value card-value-small" id="valAnalyzedAt">—</p>
+      </article>
+    </div>
+
+    <section class="score-panel">
+      <div class="score-panel-head">
+        <p class="score-title">Page quality score</p>
+        <span class="badge-extra">Additional feature — not part of the required audit report</span>
+      </div>
+      <div class="score-body">
+        <div class="score-ring-wrap">
+          <svg viewBox="0 0 120 120" class="score-ring">
+            <circle cx="60" cy="60" r="52" class="score-ring-track" />
+            <circle cx="60" cy="60" r="52" class="score-ring-fill" id="scoreRingFill" />
+          </svg>
+          <span class="score-number" id="scoreNumber">—</span>
+        </div>
+        <ul class="score-breakdown" id="scoreBreakdown"></ul>
+      </div>
+    </section>
+
+  </section>
+
+  <section id="errorSection" class="error-panel" hidden aria-live="assertive">
+    <p class="error-code" id="errorCode">—</p>
+    <p class="error-message" id="errorMessage">Something went wrong.</p>
+    <button id="errorResetBtn" type="button" class="ghost-btn">Try another URL</button>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  Built for Digital Heroes Training Task
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
