@@ -5,7 +5,8 @@
 
 // Point this at your deployed Render backend, e.g.
 // "https://page-pulse-api.onrender.com"
-const API_BASE_URL = window.PAGE_PULSE_API_BASE_URL || "http://127.0.0.1:8000";
+const API_BASE_URL =
+  window.PAGE_PULSE_API_BASE_URL || "https://page-pulse-eg9e.onrender.com";
 
 const form = document.getElementById("analyzeForm");
 const urlInput = document.getElementById("urlInput");
