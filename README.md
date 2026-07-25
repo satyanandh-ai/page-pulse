@@ -173,11 +173,12 @@ git push -u origin main
 3. Before deploying, update `API_BASE_URL` in `script.js` to your Render URL.
 4. Deploy.
 
-**Live URLs**
 
-- Backend: _add your Render URL here_
-- Frontend: _add your Vercel URL here_
+## Live URLs
 
+Backend: https://page-pulse-eg9e.onrender.com
+
+Frontend: https://page-pulse-tau-pink.vercel.app
 ## Screenshots
 
 | Home | Results | Mobile |
